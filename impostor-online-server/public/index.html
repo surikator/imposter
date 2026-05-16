@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>IMPOSTOR // Online</title>
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+<div class="container">
+  <div class="logo"><h1>IMPOSTOR</h1><p>offline + online social deduction</p></div>
+
+  <section id="splash" class="card glow">
+    <div class="mode-grid">
+      <div class="card mode-card" onclick="showOffline()">
+        <div><div class="kicker">same browser</div><h2>OFFLINE</h2><p>Pass-and-play on one device, with hidden reveal screens.</p></div>
+        <button>Play Offline</button>
+      </div>
+      <div class="card mode-card" onclick="showOnlineHome()">
+        <div><div class="kicker">real-time rooms</div><h2>ONLINE</h2><p>Create or join public/private rooms. Players use their own phones.</p></div>
+        <button>Play Online</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="offline" class="hidden">
+    <div class="topbar"><button class="secondary" onclick="showSplash()">← Home</button><button onclick="offlineStart()">Start Round</button></div>
+    <div class="card"><h2>Offline Setup</h2><div id="offlineSetup"></div></div>
+    <div id="offlineGame"></div>
+  </section>
+
+  <section id="onlineHome" class="hidden">
+    <div class="topbar"><button class="secondary" onclick="showSplash()">← Home</button><button onclick="toggleCreateRoom()">Create Room</button></div>
+    <div class="card">
+      <h2>Your Identity</h2>
+      <div class="grid"><div><label>Username</label><input id="nameInput" maxlength="24" value="Player" oninput="saveIdentity()"></div><div><label>Preview</label><div><span id="avatarPreview" class="avatarBadge">😀</span><span id="colorPreview" class="chip">#00ffff</span></div></div></div>
+      <label>Avatar</label><div id="avatarPicker" class="avatar-picker"></div>
+      <label>Background color: 16 × 16 × 16 spectrum</label><div id="colorGrid" class="color-grid"></div>
+    </div>
+
+    <div id="createRoomPanel" class="card hidden">
+      <h2>Create Room</h2>
+      <div class="grid3">
+        <div><label>Room Name</label><input id="roomName" value="Neon Table"></div>
+        <div><label>Visibility</label><select id="visibility"><option value="public">Public</option><option value="private">Private</option></select></div>
+        <div><label>Join as</label><select id="joinAs"><option value="player">Player</option><option value="observer">Observer</option></select></div>
+      </div>
+      <div id="onlineSetup"></div>
+      <button onclick="createRoom()">Create</button>
+    </div>
+
+    <div class="card"><h2>Public Rooms</h2><div id="publicRooms" class="room-list"></div></div>
+    <div class="card"><h2>Join Private Room</h2><div class="grid"><input id="codeInput" placeholder="ROOM-..."><button onclick="joinByCode()">Join</button></div></div>
+  </section>
+
+  <section id="room" class="hidden">
+    <div class="topbar"><button class="secondary" onclick="showOnlineHome()">← Lobby</button><div><button class="secondary" onclick="copyLink()">Copy Link</button><button onclick="startRound()">Start / Next Round</button></div></div>
+    <div class="card glow"><h2 id="roomTitle">Room</h2><div id="roomMeta"></div><div class="hr"></div><div id="roomLink" class="copybox"></div></div>
+    <div class="grid"><div class="card"><h2>Players <span class="small">max 10</span></h2><div id="players"></div></div><div class="card"><h2>Observers</h2><div id="observers"></div></div></div>
+    <div class="card"><h2>Participation</h2><p class="notice">If a round is already active, new players wait as pending until the round finishes. Observers have no limit.</p><button onclick="switchRole('player')">Join as Player</button><button class="secondary" onclick="switchRole('observer')">Observe</button></div>
+    <div class="card"><h2>Room Setup</h2><p class="small">Can only be changed between rounds. Changing setup resets SCORE when the next round begins.</p><div id="roomSetup"></div><button onclick="updateSetup()">Save Setup</button></div>
+    <div id="onlineGame"></div>
+  </section>
+</div>
+<script src="/socket.io/socket.io.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
